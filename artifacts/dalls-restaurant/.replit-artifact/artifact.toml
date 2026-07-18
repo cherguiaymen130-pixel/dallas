@@ -1,0 +1,27 @@
+kind = "web"
+previewPath = "/"
+title = "Dalls Restaurant"
+version = "1.0.0"
+id = "artifacts/dalls-restaurant"
+router = "path"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 25350
+
+[services.development]
+run = "pnpm --filter @workspace/dalls-restaurant run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/dalls-restaurant", "run", "build" ]
+serve = "static"
+publicDir = "artifacts/dalls-restaurant/dist/public"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "25350"
+BASE_PATH = "/"
